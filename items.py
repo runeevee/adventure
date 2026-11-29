@@ -9,7 +9,8 @@ class Item:
     
     def useItem(self, entity):
         self._target = entity
-
+    def CallTooltip(self):
+        return f'설명'
 class Disposable(Item):
     def __init__(self, name, healPoint):
         super().__init__(name)
@@ -19,10 +20,12 @@ class Disposable(Item):
         super().useItem(entity)
         self._target.health += self.__healpoint
         if self.__healpoint <= 0:
-            print(f'{self.target}에게 {-self.__healpoint}피해 입힘')
+            print(f'{self._target.name}에게 {-self.__healpoint}피해 입힘')
         else:
-            print(f'{self.__healpoint} 회복')
-        
+            print(f'{self._target.name}의 체력 {self.__healpoint} 회복')
+
+    def CallTooltip(self):
+        return f' {self.__healpoint}HP'   
 
 class Weapon(Item):
     def __init__(self, name, atkPoint):
@@ -31,18 +34,36 @@ class Weapon(Item):
 
     def useItem(self,player):
         self._target = player
-        if Item.wearingWp != self.name:
+        if Item.wearingWp != self._name:
             player.damage += self.__atkPoint
-            Item.wearingWp = self.name
-            print(f'{self.name} 장착')
+            Item.wearingWp = self._name
+            print(f'{self._name} 장착 (공격력 {self.__atkPoint}상승)')
         else:
             print(f'{Item.wearingWp} 장착 중')
     def unequip(self,player):
-        if Item.wearingWp != self.name:
+        if Item.wearingWp == self._name:
             player.damage -= self.__atkPoint 
             Item.wearingWp = None
-            print(f'{self.name} 장착 해제')
+            print(f'{self._name} 장착 해제 (공격력 {self.__atkPoint}감소)')
+        else:
+            print(f'{self._name} 미장착')
+    def CallTooltip(self):
+            return f' {self.__atkPoint}ATK'
 
-
+items = [Weapon('낡은 직검',5),
+         Weapon('단검',15),
+         Weapon('검',25),
+         Weapon('철퇴',30),
+         Weapon('룬 검',45),
+         Weapon('전쟁 망치',70),
+         Disposable('약초',10),
+         Disposable('응급 회복약',25),
+         Disposable('고급 상처약',40),
+         Disposable('한방약',65),
+         Disposable('활력의 파편',100),
+         Disposable('투척용 단검',-20),
+         Disposable('폭발 물약',-50),
+         Disposable('1회용 발리스타',-145)
+         ]
 
         
