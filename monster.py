@@ -1,19 +1,15 @@
 import random
 
-from entity import Entity
+from fighter import Fighter
 
 
-class Monster(Entity):
+class Monster(Fighter):
     """모든 몬스터가 함께 사용하는 기본 클래스"""
 
     def __init__(self, name, health, damage, exp_reward, drop_rate):
         super().__init__(name, health, damage)
         self.exp_reward = exp_reward
         self.drop_rate = drop_rate
-
-    def attack(self):
-        """플레이어에게 줄 공격 피해량 반환"""
-        return self.damage
 
     def take_damage(self, damage):
         """피해를 받아 체력을 줄이고, 남은 체력 반환"""

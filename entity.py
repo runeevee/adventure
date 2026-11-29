@@ -1,6 +1,4 @@
 class Entity:
-  def __init__(self, name, health, damage):
+  def __init__(self, name, health):
     self.name = name
     self.health = health
-    self.damage = damage
-    ##기본 공격력 추가함.
