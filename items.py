@@ -1,6 +1,6 @@
-
 class Item:
     wearingWp = None
+
     def __init__(self,name): 
         self._name = name
 
@@ -11,6 +11,7 @@ class Item:
         self._target = entity
     def CallTooltip(self):
         return f'설명'
+    
 class Disposable(Item):
     def __init__(self, name, healPoint):
         super().__init__(name)
@@ -32,7 +33,7 @@ class Weapon(Item):
         super().__init__(name)
         self.__atkPoint = atkPoint
 
-    def useItem(self,player):
+    def useItem(self, player):
         self._target = player
         if Item.wearingWp != self._name:
             player.damage += self.__atkPoint
@@ -40,6 +41,7 @@ class Weapon(Item):
             print(f'{self._name} 장착 (공격력 {self.__atkPoint}상승)')
         else:
             print(f'{Item.wearingWp} 장착 중')
+
     def unequip(self,player):
         if Item.wearingWp == self._name:
             player.damage -= self.__atkPoint 

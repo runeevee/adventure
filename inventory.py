@@ -1,11 +1,11 @@
 from entity import * ##테스트용
 from items import *
 class Inventory:
-    def __init__(self,player):
+    def __init__(self, player):
         self._item = ''
         self._items = []
         self._player = player
-    def inventoryEnter(self,enemy):
+    def inventoryEnter(self, enemy):
         self._enemy = enemy
         flg=1
         while flg == 1:

@@ -48,4 +48,4 @@ class HiddenMonster(Monster):
 class BossMonster(Monster):
     """보스"""
     def __init__(self):
-        super().__init__("짱센용", 150, 25, 100, 0.9)
+        super().__init__("짱센용", 500, 25, 100, 0.9)
