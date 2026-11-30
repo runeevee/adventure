@@ -15,13 +15,13 @@ class Inventory:
             lin = int(input("아이템 선택(번호 입력/인벤토리 나가기: 0): ")) -1
             if lin < 0 or lin > len(self._items):
                 flg = 0
-                print("인벤토리를 닫습니다.")
+                print("\n인벤토리를 닫습니다.")
                 break
             if type(self._items[lin]) is Disposable:
                 target = int(input("사용할 대상 선택(자신: 1/상대방: 2): "))
                 if target == 1 : self._items[lin].useItem(self._player);del self._items[lin]
                 elif target == 2 : self._items[lin].useItem(self._enemy);del self._items[lin]
-                else: print('취소됨.')
+                else: print('\n취소됨.')
             elif type(self._items[lin]) is Weapon:
                 isUse = int(input('(장비 장착: 1/ 장비 해제: 2): '))
                 if isUse == True:

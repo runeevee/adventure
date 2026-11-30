@@ -21,9 +21,9 @@ class Disposable(Item):
         super().useItem(entity)
         self._target.health += self.__healpoint
         if self.__healpoint <= 0:
-            print(f'{self._target.name}에게 {-self.__healpoint}피해 입힘')
+            print(f'\n{self._target.name}에게 {-self.__healpoint}피해 입힘\n')
         else:
-            print(f'{self._target.name}의 체력 {self.__healpoint} 회복')
+            print(f'\n{self._target.name}의 체력 {self.__healpoint} 회복\n')
 
     def CallTooltip(self):
         return f' {self.__healpoint}HP'   
@@ -35,20 +35,20 @@ class Weapon(Item):
 
     def useItem(self, player):
         self._target = player
-        if Item.wearingWp != self._name:
+        if Item.wearingWp == None:
             player.damage += self.__atkPoint
             Item.wearingWp = self._name
-            print(f'{self._name} 장착 (공격력 {self.__atkPoint}상승)')
+            print(f'\n{self._name} 장착 (공격력 {self.__atkPoint}상승)\n')
         else:
-            print(f'{Item.wearingWp} 장착 중')
+            print(f'\n{Item.wearingWp} 장착 중\n')
 
     def unequip(self,player):
         if Item.wearingWp == self._name:
             player.damage -= self.__atkPoint 
             Item.wearingWp = None
-            print(f'{self._name} 장착 해제 (공격력 {self.__atkPoint}감소)')
+            print(f'\n{self._name} 장착 해제 (공격력 {self.__atkPoint}감소)\n')
         else:
-            print(f'{self._name} 미장착')
+            print(f'\n{self._name} 미장착\n')
     def CallTooltip(self):
             return f' {self.__atkPoint}ATK'
 
